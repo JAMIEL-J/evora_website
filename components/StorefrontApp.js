@@ -23,11 +23,11 @@ import {
   NEW_DROPS,
   SLING_BAGS,
   STYLE_BUNDLES,
+  STOCK_IMAGES,
 } from '@/data/storefrontData';
 
 export default function StorefrontApp() {
   const [cart, setCart] = useState([]);
-  const [wishlist, setWishlist] = useState([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -54,19 +54,12 @@ export default function StorefrontApp() {
     );
   };
 
-  const handleToggleWishlist = (id) => {
-    setWishlist((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
     <div className="page-shell">
       <Header
         cartCount={cartCount}
-        wishlistCount={wishlist.length}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
@@ -81,10 +74,9 @@ export default function StorefrontApp() {
           title="BESTSELLERS"
           subtitle="Trending styles everyone's adding to cart"
           products={BESTSELLERS}
-          ctaLabel="View All"
+          columns={5}
+          ctaLabel="VIEW ALL"
           ctaHref="#collections"
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
         />
 
@@ -95,10 +87,9 @@ export default function StorefrontApp() {
           title="DEMI-FINE"
           subtitle="Elevated Everyday Luxe"
           products={DEMI_FINE_PRODUCTS}
-          ctaLabel="Explore Collection"
+          columns={4}
+          ctaLabel="EXPLORE COLLECTION"
           ctaHref="#collections"
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
         />
 
@@ -109,12 +100,16 @@ export default function StorefrontApp() {
         <ProductSection
           id="new-drops"
           title="NEW DROPS"
-          subtitle="Fresh kundan, ghungroo & festive arrivals"
+          topBanner={{
+            title: 'THE KUNDAN EDIT',
+            subtitle: 'For Every Festive Moment',
+            ribbon: 'NEW ARRIVAL',
+            image: STOCK_IMAGES.floralGoldSet,
+          }}
           products={NEW_DROPS}
-          ctaLabel="View All"
+          columns={4}
+          ctaLabel="VIEW ALL"
           ctaHref="#collections"
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
         />
 
@@ -123,10 +118,9 @@ export default function StorefrontApp() {
           title="SLING BAGS"
           subtitle="Carry your essentials in style"
           products={SLING_BAGS}
-          ctaLabel="Shop Now"
+          columns={4}
+          ctaLabel="SHOP NOW"
           ctaHref="#collections"
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
         />
 
@@ -135,10 +129,10 @@ export default function StorefrontApp() {
           title="STYLE BUNDLES"
           subtitle="More style, better savings"
           products={STYLE_BUNDLES}
-          ctaLabel="Shop Bundles"
+          columns={4}
+          staticRow
+          ctaLabel="SHOP BUNDLES"
           ctaHref="#price-drop"
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
         />
 
@@ -150,7 +144,6 @@ export default function StorefrontApp() {
 
       <Footer
         cartCount={cartCount}
-        wishlistCount={wishlist.length}
         onOpenCart={() => setCartOpen(true)}
         onOpenMenu={() => setMenuOpen(true)}
       />

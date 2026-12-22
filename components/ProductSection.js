@@ -1,75 +1,126 @@
 'use client';
 
-import { MotifArtwork } from './Icons';
+import { useRef } from 'react';
 
 export default function ProductSection({
   id,
   title,
   subtitle,
   products,
-  ctaLabel = 'View All',
+  ctaLabel = 'VIEW ALL',
   ctaHref = '#collections',
-  wishlist,
-  onToggleWishlist,
+  columns = 4,
+  staticRow = false,
+  topBanner = null,
   onAddToCart,
 }) {
+  const railRef = useRef(null);
+
+  const scrollRail = (dir) => {
+    if (!railRef.current) return;
+    railRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
+  };
+
   return (
-    <section id={id} className="section-block">
+    <section id={id} className="section-white">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <h2 className="section-title">{title}</h2>
-            {subtitle && <p className="section-subtitle">{subtitle}</p>}
-          </div>
-          <a href={ctaHref} className="section-link">
-            {ctaLabel} →
-          </a>
+        <div className="section-center-head">
+          <h2 className="berry-heading">{title}</h2>
+          {subtitle && <p className="section-sub">{subtitle}</p>}
         </div>
 
-        <div className="product-rail">
-          {products.map((product) => {
-            const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
-            const isSaved = wishlist.includes(product.id);
+        {topBanner && (
+          <div className="editorial-feature-banner">
+            <img src={topBanner.image} alt={topBanner.title} className="editorial-banner-img" />
+            <div className="editorial-banner-scrim" />
+            <div className="editorial-banner-copy">
+              <p className="editorial-banner-title">{topBanner.title}</p>
+              <p className="editorial-banner-sub">{topBanner.subtitle}</p>
+            </div>
+            {topBanner.ribbon && <span className="corner-ribbon">{topBanner.ribbon}</span>}
+          </div>
+        )}
 
-            return (
-              <article key={product.id} className="product-card">
-                <div className="product-media" style={{ backgroundColor: product.tone }}>
-                  <span className="product-tag">{product.tag}</span>
-                  <span className="discount-pill">-{discount}%</span>
-                  <button
-                    type="button"
-                    className={`wishlist-btn ${isSaved ? 'is-saved' : ''}`}
-                    onClick={() => onToggleWishlist(product.id)}
-                    aria-label={isSaved ? 'Remove from wishlist' : 'Add to wishlist'}
-                  >
-                    {isSaved ? '♥' : '♡'}
-                  </button>
-                  <div className="product-art">
-                    <MotifArtwork motif={product.motif} size={68} />
-                  </div>
+        <div className="carousel-wrap">
+          {!staticRow && (
+            <button
+              type="button"
+              className="carousel-edge-arrow left desktop-arrow"
+              onClick={() => scrollRail(-1)}
+              aria-label={`Scroll ${title} left`}
+            >
+              ‹
+            </button>
+          )}
+
+          <div
+            ref={railRef}
+            className={`product-carousel cols-${columns} ${staticRow ? 'is-static' : ''}`}
+          >
+            {products.map((product) => (
+              <article key={product.id} className="discov-card">
+                <div className="discov-media">
+                  <img src={product.image} alt={product.name} loading="lazy" />
+                  {product.badge && <span className="promo-badge">{product.badge}</span>}
+                  {product.finishLabel && (
+                    <span className="finish-label">{product.finishLabel}</span>
+                  )}
                 </div>
 
-                <div className="product-body">
-                  <h3 className="product-name">{product.name}</h3>
-                  <div className="price-row">
-                    <span className="price-current">Rs. {product.price.toLocaleString('en-IN')}.00</span>
-                    <span className="price-mrp">Rs. {product.mrp.toLocaleString('en-IN')}.00</span>
+                <div className="discov-card-body">
+                  <h3 className="discov-title" title={product.name}>
+                    {product.name}
+                  </h3>
+
+                  {product.rating && (
+                    <div className="berry-stars" aria-label={`${product.rating} out of 5 stars`}>
+                      {'★'.repeat(product.rating)}
+                    </div>
+                  )}
+
+                  <div className="discov-price-row">
+                    <span className="discov-mrp">Rs. {product.mrp.toLocaleString('en-IN')}.00</span>
+                    <span className="discov-sale">Rs. {product.price.toLocaleString('en-IN')}.00</span>
                   </div>
+
+                  {product.swatches && (
+                    <div className="swatch-row" aria-label="Available finishes">
+                      {product.swatches.map((hex) => (
+                        <span
+                          key={hex}
+                          className="swatch-dot"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </div>
+                  )}
+
                   <button
                     type="button"
-                    className="btn-add-cart"
+                    className="btn-berry-card"
                     onClick={() => onAddToCart(product)}
                   >
-                    Add to Bag
+                    {product.cta || 'ADD TO BAG'}
                   </button>
                 </div>
               </article>
-            );
-          })}
+            ))}
+          </div>
+
+          {!staticRow && (
+            <button
+              type="button"
+              className="carousel-edge-arrow right desktop-arrow"
+              onClick={() => scrollRail(1)}
+              aria-label={`Scroll ${title} right`}
+            >
+              ›
+            </button>
+          )}
         </div>
 
-        <div className="section-footer-cta">
-          <a href={ctaHref} className="btn btn-outline">
+        <div className="underlined-cta-wrap">
+          <a href={ctaHref} className="underlined-cta">
             {ctaLabel}
           </a>
         </div>

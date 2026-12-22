@@ -1,29 +1,45 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ANNOUNCEMENTS, NAV_ITEMS, TRENDING_SEARCHES } from '@/data/storefrontData';
 
 export default function Header({
   cartCount,
-  wishlistCount,
   onOpenCart,
   onOpenSearch,
   onOpenMenu,
 }) {
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [annIdx, setAnnIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setAnnIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <div id="top" className="site-chrome">
       <div className="announcement-bar" role="region" aria-label="Store promotions">
-        <div className="marquee-track">
-          {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((item, idx) => (
-            <span key={idx} className="announcement-item">
-              <span className="announcement-dot" aria-hidden="true">
-                ✦
-              </span>
-              {item}
-            </span>
-          ))}
+        <div className="container announcement-inner">
+          <button
+            type="button"
+            className="ann-arrow"
+            onClick={() => setAnnIdx((prev) => (prev - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length)}
+            aria-label="Previous offer"
+          >
+            ‹
+          </button>
+          <p className="announcement-text">{ANNOUNCEMENTS[annIdx]}</p>
+          <button
+            type="button"
+            className="ann-arrow"
+            onClick={() => setAnnIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length)}
+            aria-label="Next offer"
+          >
+            ›
+          </button>
         </div>
       </div>
 
@@ -41,8 +57,8 @@ export default function Header({
               </svg>
             </button>
             <a href="#top" className="brand-wordmark" aria-label="evora_website home">
-              <span className="brand-name">EVORA</span>
-              <span className="brand-sub">evora_website</span>
+              <span className="brand-name">evora®</span>
+              <span className="brand-sub">ACCESSORIES</span>
             </a>
           </div>
 
@@ -57,7 +73,7 @@ export default function Header({
                 <a href={item.href} className="nav-link">
                   {item.label}
                   {item.children && (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                       <path d="M6 9l6 6 6-6" />
                     </svg>
                   )}
@@ -81,24 +97,25 @@ export default function Header({
           </nav>
 
           <div className="header-actions">
+            <a href="#footer" className="icon-btn account-btn" aria-label="Account sign in">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M20 21a8 8 0 1 0-16 0" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span className="bolt-badge" aria-hidden="true">⚡</span>
+            </a>
+
             <button
               type="button"
               className="icon-btn"
               onClick={onOpenSearch}
               aria-label="Search accessories"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-3.5-3.5" />
               </svg>
             </button>
-
-            <a href="#footer" className="icon-btn desktop-only" aria-label="Sign in">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
-                <path d="M20 21a8 8 0 1 0-16 0" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            </a>
 
             <button
               type="button"
@@ -106,29 +123,16 @@ export default function Header({
               onClick={onOpenCart}
               aria-label={`Open cart with ${cartCount} items`}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                <path d="M3 6h18" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
               </svg>
               <span className="badge-count">{cartCount}</span>
             </button>
           </div>
         </div>
       </header>
-
-      <div className="mobile-search-strip mobile-only">
-        <div className="container">
-          <button type="button" className="mobile-search-trigger" onClick={onOpenSearch}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <span>Search jewellery, crochet bags, demi-fine...</span>
-            {wishlistCount > 0 && <span className="pill-mini">{wishlistCount} saved</span>}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
@@ -191,7 +195,7 @@ export function MobileMenuDrawer({ open, onClose }) {
     <div className="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Mobile menu">
       <div className="drawer-panel drawer-left">
         <div className="sheet-header">
-          <span className="brand-name">EVORA</span>
+          <span className="brand-name">evora®</span>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close menu">
             ✕
           </button>
@@ -227,8 +231,8 @@ export function MobileMenuDrawer({ open, onClose }) {
           ))}
         </div>
         <div className="drawer-footer">
-          <a href="#footer" className="btn btn-primary btn-full" onClick={onClose}>
-            Sign In / Create Account
+          <a href="#footer" className="btn-berry btn-full" onClick={onClose}>
+            SIGN IN / CREATE ACCOUNT
           </a>
         </div>
       </div>
@@ -263,13 +267,16 @@ export function CartDrawer({ open, items, onClose, onUpdateQty }) {
           {items.length === 0 ? (
             <div className="empty-cart">
               <p>Your bag is currently empty.</p>
-              <a href="#bestsellers" className="btn btn-primary" onClick={onClose}>
-                Explore Bestsellers
+              <a href="#bestsellers" className="btn-berry" onClick={onClose}>
+                EXPLORE BESTSELLERS
               </a>
             </div>
           ) : (
             items.map((item) => (
               <div key={item.id} className="cart-item">
+                {item.image && (
+                  <img src={item.image} alt={item.name} className="cart-thumb" />
+                )}
                 <div className="cart-item-info">
                   <p className="cart-item-name">{item.name}</p>
                   <p className="cart-item-price">Rs. {item.price.toLocaleString('en-IN')}.00</p>
@@ -294,9 +301,9 @@ export function CartDrawer({ open, items, onClose, onUpdateQty }) {
               <span>Subtotal</span>
               <strong>Rs. {subtotal.toLocaleString('en-IN')}.00</strong>
             </div>
-            <p className="cart-note">Extra 5% OFF automatically applied on prepaid orders.</p>
-            <button type="button" className="btn btn-primary btn-full" onClick={onClose}>
-              Proceed to Checkout
+            <p className="cart-note">5% additional OFF automatically applied on prepaid orders.</p>
+            <button type="button" className="btn-berry btn-full" onClick={onClose}>
+              PROCEED TO CHECKOUT
             </button>
           </div>
         )}
