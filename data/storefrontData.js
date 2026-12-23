@@ -32,7 +32,7 @@ export const IMG = {
   ringsDuo:
     'https://images.pexels.com/photos/94843/pexels-photo-94843.jpeg?auto=compress&cs=tinysrgb&w=800',
   brownLeatherBag:
-    'https://images.pexels.com/photos/157888/pexels-photo-157888.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80',
   womanGoldEarrings:
     'https://images.pexels.com/photos/7500034/pexels-photo-7500034.jpeg?auto=compress&cs=tinysrgb&w=800',
 };
