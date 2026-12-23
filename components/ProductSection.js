@@ -1,128 +1,94 @@
 'use client';
 
-import { useRef } from 'react';
+import Link from 'next/link';
+import { useStore } from '@/context/StoreContext';
 
 export default function ProductSection({
   id,
   title,
   subtitle,
   products,
-  ctaLabel = 'VIEW ALL',
+  ctaLabel = 'See all',
   ctaHref = '#collections',
-  columns = 4,
-  staticRow = false,
   topBanner = null,
-  onAddToCart,
 }) {
-  const railRef = useRef(null);
-
-  const scrollRail = (dir) => {
-    if (!railRef.current) return;
-    railRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
-  };
+  const { wishlist, toggleWishlist } = useStore();
 
   return (
-    <section id={id} className="section-white">
+    <section id={id} className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading">{title}</h2>
-          {subtitle && <p className="section-sub">{subtitle}</p>}
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">{title}</h2>
+            {subtitle && <p className="section-sub">{subtitle}</p>}
+          </div>
+          <a href={ctaHref} className="see-all-link">
+            {ctaLabel}
+          </a>
         </div>
 
         {topBanner && (
-          <div className="editorial-feature-banner">
-            <img src={topBanner.image} alt={topBanner.title} className="editorial-banner-img" />
-            <div className="editorial-banner-scrim" />
-            <div className="editorial-banner-copy">
-              <p className="editorial-banner-title">{topBanner.title}</p>
-              <p className="editorial-banner-sub">{topBanner.subtitle}</p>
+          <div className="kundan-sage-banner">
+            <div className="kundan-copy">
+              <span className="hero-white-pill">{topBanner.ribbon}</span>
+              <h3>{topBanner.title}</h3>
+              <p>{topBanner.subtitle}</p>
             </div>
-            {topBanner.ribbon && <span className="corner-ribbon">{topBanner.ribbon}</span>}
+            <div className="kundan-img">
+              <img src={topBanner.image} alt={topBanner.title} loading="lazy" />
+            </div>
           </div>
         )}
 
-        <div className="carousel-wrap">
-          {!staticRow && (
-            <button
-              type="button"
-              className="carousel-edge-arrow left desktop-arrow"
-              onClick={() => scrollRail(-1)}
-              aria-label={`Scroll ${title} left`}
-            >
-              ‹
-            </button>
-          )}
+        <div className="product-grid-cards">
+          {products.map((product) => {
+            const isSaved = wishlist.includes(product.id);
+            return (
+              <article key={product.id} className="overview-card">
+                <div className="overview-media-wrap">
+                  <Link href={`/product/${product.id}`} className="overview-img-link">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="img-primary"
+                    />
+                    <img
+                      src={product.hoverImage || product.image}
+                      alt=""
+                      loading="lazy"
+                      aria-hidden="true"
+                      className="img-hover"
+                    />
+                  </Link>
 
-          <div
-            ref={railRef}
-            className={`product-carousel cols-${columns} ${staticRow ? 'is-static' : ''}`}
-          >
-            {products.map((product) => (
-              <article key={product.id} className="discov-card">
-                <div className="discov-media">
-                  <img src={product.image} alt={product.name} loading="lazy" />
-                  {product.badge && <span className="promo-badge">{product.badge}</span>}
-                  {product.finishLabel && (
-                    <span className="finish-label">{product.finishLabel}</span>
-                  )}
-                </div>
-
-                <div className="discov-card-body">
-                  <h3 className="discov-title" title={product.name}>
-                    {product.name}
-                  </h3>
-
-                  {product.rating && (
-                    <div className="berry-stars" aria-label={`${product.rating} out of 5 stars`}>
-                      {'★'.repeat(product.rating)}
-                    </div>
-                  )}
-
-                  <div className="discov-price-row">
-                    <span className="discov-mrp">Rs. {product.mrp.toLocaleString('en-IN')}.00</span>
-                    <span className="discov-sale">Rs. {product.price.toLocaleString('en-IN')}.00</span>
-                  </div>
-
-                  {product.swatches && (
-                    <div className="swatch-row" aria-label="Available finishes">
-                      {product.swatches.map((hex) => (
-                        <span
-                          key={hex}
-                          className="swatch-dot"
-                          style={{ backgroundColor: hex }}
-                        />
-                      ))}
-                    </div>
-                  )}
+                  {product.badge && <span className="card-pill-badge">{product.badge}</span>}
 
                   <button
                     type="button"
-                    className="btn-berry-card"
-                    onClick={() => onAddToCart(product)}
+                    className={`card-heart-btn ${isSaved ? 'is-saved' : ''}`}
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                   >
-                    {product.cta || 'ADD TO BAG'}
+                    {isSaved ? '♥' : '♡'}
                   </button>
                 </div>
+
+                <Link href={`/product/${product.id}`} className="overview-meta">
+                  <h3 className="overview-title">{product.name}</h3>
+                  <div className="overview-rating-row">
+                    <span className="star-gold">★</span>
+                    <span className="rating-val">{product.rating}</span>
+                    <span className="rating-count">({product.reviewCount} reviews)</span>
+                  </div>
+                  <div className="overview-price-row">
+                    <span className="overview-price">₹{product.price.toLocaleString('en-IN')}</span>
+                    <span className="overview-mrp">₹{product.mrp.toLocaleString('en-IN')}</span>
+                  </div>
+                </Link>
               </article>
-            ))}
-          </div>
-
-          {!staticRow && (
-            <button
-              type="button"
-              className="carousel-edge-arrow right desktop-arrow"
-              onClick={() => scrollRail(1)}
-              aria-label={`Scroll ${title} right`}
-            >
-              ›
-            </button>
-          )}
-        </div>
-
-        <div className="underlined-cta-wrap">
-          <a href={ctaHref} className="underlined-cta">
-            {ctaLabel}
-          </a>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,10 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { FOOTER_COLUMNS, FOOTER_ACCORDIONS } from '@/data/storefrontData';
 import { TrustIcon } from './Icons';
+import { useStore } from '@/context/StoreContext';
 
-export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
+export default function Footer({ onOpenMenu }) {
+  const { cartCount, setCartOpen } = useStore();
   const [openAcc, setOpenAcc] = useState(null);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -41,13 +44,10 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
         </div>
       </div>
 
-      <footer id="footer" className="cream-footer">
+      <footer id="footer" className="sage-footer">
         <div className="container footer-five-cols">
           <div className="footer-brand-col">
-            <div className="brand-wordmark">
-              <span className="brand-name">evora®</span>
-              <span className="brand-sub">ACCESSORIES</span>
-            </div>
+            <span className="brand-name">evora</span>
             <p className="footer-tagline">Stay Stylish, Stay You!</p>
             <p className="footer-desc">
               Curated for modern women who embrace confidence, elegance, and effortless style every
@@ -58,11 +58,8 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
               <a href="mailto:hello@evorawebsite.com" className="footer-underline">
                 hello@evorawebsite.com
               </a>
-              <a href="#footer" className="footer-underline">
-                WhatsApp Us
-              </a>
             </div>
-            <div className="berry-socials">
+            <div className="forest-socials">
               <a href="#top" aria-label="Instagram">IG</a>
               <a href="#top" aria-label="Facebook">FB</a>
               <a href="#top" aria-label="YouTube">YT</a>
@@ -76,7 +73,7 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
               <ul>
                 {col.links.map((link) => (
                   <li key={link}>
-                    <a href="#bestsellers">{link}</a>
+                    <Link href="/#bestsellers">{link}</Link>
                   </li>
                 ))}
               </ul>
@@ -97,7 +94,7 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
                 placeholder="enter your email address"
                 aria-label="Email address"
               />
-              <button type="submit" className="btn-charcoal-submit">
+              <button type="submit" className="btn-forest-submit">
                 SUBMIT
               </button>
             </form>
@@ -121,7 +118,7 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
                       <ul className="footer-acc-links">
                         {acc.links.map((l) => (
                           <li key={l}>
-                            <a href="#collections">{l}</a>
+                            <Link href="/#collections">{l}</Link>
                           </li>
                         ))}
                       </ul>
@@ -140,45 +137,43 @@ export default function Footer({ cartCount, onOpenCart, onOpenMenu }) {
           <div className="payment-badges" aria-label="Payment methods">
             <span>VISA</span>
             <span>Mastercard</span>
-            <span>Maestro</span>
-            <span>AMEX</span>
             <span>UPI</span>
-            <span>Apple Pay</span>
+            <span>RuPay</span>
+            <span>COD</span>
           </div>
         </div>
       </div>
 
-      <a
-        href="#footer"
-        className="whatsapp-fab"
-        aria-label="Chat on WhatsApp"
-        title="WhatsApp Support"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.82 13.97c-.24.69-1.42 1.32-1.95 1.4-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.41z" />
-        </svg>
-      </a>
-
-      <nav className="mobile-bottom-nav mobile-only" aria-label="Quick mobile navigation">
-        <a href="#top" className="bottom-nav-item">
-          <span aria-hidden="true">⌂</span>
-          <span>Home</span>
-        </a>
-        <button type="button" className="bottom-nav-item" onClick={onOpenMenu}>
-          <span aria-hidden="true">⊞</span>
-          <span>Category</span>
+      {/* Floating Pill Bottom Navigation Dock matching reference UI */}
+      <nav className="floating-bottom-dock mobile-only" aria-label="Mobile navigation">
+        <Link href="/" className="dock-btn is-active" aria-label="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+          </svg>
+        </Link>
+        <Link href="/#bestsellers" className="dock-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z" />
+          </svg>
+        </Link>
+        <button
+          type="button"
+          className="dock-btn"
+          onClick={() => setCartOpen(true)}
+          aria-label={`Bag (${cartCount})`}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          {cartCount > 0 && <span className="dock-dot">{cartCount}</span>}
         </button>
-        <a href="#new-drops" className="bottom-nav-item">
-          <span aria-hidden="true">✦</span>
-          <span>New</span>
-        </a>
-        <a href="#bestsellers" className="bottom-nav-item">
-          <span aria-hidden="true">♡</span>
-          <span>Best</span>
-        </a>
-        <button type="button" className="bottom-nav-item" onClick={onOpenCart}>
-          <span aria-hidden="true">🛍</span>
-          <span>Bag ({cartCount})</span>
+        <button type="button" className="dock-btn" onClick={onOpenMenu} aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M20 21a8 8 0 1 0-16 0" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
         </button>
       </nav>
     </>

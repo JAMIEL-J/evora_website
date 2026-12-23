@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import {
   CATEGORY_CIRCLES,
   TRUST_BADGES,
@@ -11,14 +12,21 @@ import {
   CUSTOMER_REVIEWS,
   COLLECTIONS_CAROUSEL,
   MEDIA_COVERAGE,
-  STOCK_IMAGES,
+  IMG,
+  getProductById,
 } from '@/data/storefrontData';
 import { TrustIcon } from './Icons';
 
 export function CategoryCirclesSection() {
   return (
-    <section id="categories" className="mobile-categories-section mobile-only" aria-label="Shop by category">
+    <section id="categories" className="section-compact" aria-label="Category">
       <div className="container">
+        <div className="section-row-head compact">
+          <h2 className="section-heading">Category</h2>
+          <a href="#collections" className="see-all-link">
+            See all
+          </a>
+        </div>
         <div className="category-rail">
           {CATEGORY_CIRCLES.map((cat) => (
             <a key={cat.name} href={cat.href} className="category-circle-item">
@@ -36,9 +44,9 @@ export function CategoryCirclesSection() {
 
 export function TrustBadgesSection() {
   return (
-    <section className="berry-trust-band" aria-label="Shopping benefits">
+    <section className="section-compact" aria-label="Shopping benefits">
       <div className="container">
-        <div className="trust-pill-frame">
+        <div className="trust-sage-card">
           {TRUST_BADGES.map((item) => (
             <div key={item.title} className="trust-item">
               <div className="trust-icon-box">
@@ -56,65 +64,49 @@ export function TrustBadgesSection() {
   );
 }
 
-export function ShopByVibeSection({ onSelectLook }) {
-  const railRef = useRef(null);
-
+export function ShopByVibeSection() {
   return (
-    <section id="shop-by-vibe" className="section-white">
+    <section id="shop-by-vibe" className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading">SHOP BY VIBE</h2>
-          <p className="section-sub">Your Mood. Your Style. Your Evora.</p>
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">Shop by Vibe</h2>
+            <p className="section-sub">Your Mood. Your Style. Your Evora.</p>
+          </div>
+          <a href="#collections" className="see-all-link">
+            See all
+          </a>
         </div>
 
-        <div className="carousel-wrap">
-          <button
-            type="button"
-            className="carousel-edge-arrow left desktop-arrow"
-            onClick={() => railRef.current?.scrollBy({ left: -340, behavior: 'smooth' })}
-            aria-label="Previous look"
-          >
-            ‹
-          </button>
-
-          <div ref={railRef} className="vibe-carousel">
-            {SHOP_BY_VIBE.map((look) => (
-              <article
-                key={look.id}
-                className="vibe-look-card"
-                onClick={() => onSelectLook(look)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && onSelectLook(look)}
-              >
-                <div className="vibe-photo-wrap">
+        <div className="vibe-carousel">
+          {SHOP_BY_VIBE.map((look) => {
+            const lookProducts = look.productIds.map((pid) => getProductById(pid));
+            return (
+              <article key={look.id} className="vibe-look-card">
+                <Link href={`/product/${lookProducts[0].id}`} className="vibe-photo-wrap">
                   <img src={look.image} alt={look.title} loading="lazy" />
                   <div className="vibe-photo-scrim" />
                   <div className="vibe-photo-text">
                     <h3>{look.title}</h3>
                     <p>{look.subtitle}</p>
                   </div>
-                </div>
+                </Link>
 
                 <div className="vibe-thumbs-row">
-                  {look.products.map((prod) => (
-                    <div key={prod.name} className="vibe-thumb">
+                  {lookProducts.map((prod) => (
+                    <Link
+                      key={prod.id}
+                      href={`/product/${prod.id}`}
+                      className="vibe-thumb"
+                      title={prod.name}
+                    >
                       <img src={prod.image} alt={prod.name} loading="lazy" />
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </article>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="carousel-edge-arrow right desktop-arrow"
-            onClick={() => railRef.current?.scrollBy({ left: 340, behavior: 'smooth' })}
-            aria-label="Next look"
-          >
-            ›
-          </button>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -123,41 +115,32 @@ export function ShopByVibeSection({ onSelectLook }) {
 
 export function GiftCardBanner() {
   return (
-    <section className="section-white">
+    <section className="section-compact">
       <div className="container">
-        <div className="gift-cream-banner">
+        <div className="gift-sage-banner">
           <div className="gift-left">
-            <div className="gift-brand-lockup">
-              <span className="brand-name">evora™</span>
-              <span className="brand-sub">ACCESSORIES</span>
-            </div>
-            <p className="gift-eyebrow">— THE PERFECT —</p>
-            <h2 className="gift-big-title">GIFT CARD</h2>
-            <p className="gift-tagline">GIVE THE GIFT OF DISCOVERY.</p>
+            <span className="hero-white-pill">The Perfect Gift</span>
+            <h2 className="gift-big-title">Evora Gift Card</h2>
             <p className="gift-body">
-              Let them pick their favourite demi-fine pieces, crochet bags, or festive jhumkas with
-              an instant Evora digital gift card.
+              Give the gift of discovery — instant digital delivery for birthdays, festivals, and
+              everyday celebrations.
             </p>
-
             <div className="gift-occasions">
-              <span>BIRTHDAYS</span>
-              <span>FESTIVALS</span>
-              <span>SPECIAL MOMENTS</span>
-              <span>FOR EVERY STYLE</span>
+              <span>Birthdays</span>
+              <span>Festivals</span>
+              <span>Special Moments</span>
+              <span>Every Style</span>
             </div>
-
-            <a href="#style-bundles" className="btn-berry-pill">
-              SHOP GIFT CARD →
+            <a href="#style-bundles" className="btn-forest-pill">
+              Shop Gift Card
             </a>
           </div>
 
-          <div className="gift-right">
-            <div className="gift-photo-frame">
-              <img src={STOCK_IMAGES.braceletGiftBox} alt="Evora luxury gift card and box" loading="lazy" />
-              <div className="gift-card-overlay">
-                <span>evora™</span>
-                <small>GIFT CARD · ₹500 – ₹5,000</small>
-              </div>
+          <div className="gift-photo-frame">
+            <img src={IMG.goldDiamondBracelet} alt="Evora digital gift card" loading="lazy" />
+            <div className="gift-card-overlay">
+              <span>evora</span>
+              <small>E-GIFT CARD · ₹500 – ₹5,000</small>
             </div>
           </div>
         </div>
@@ -166,92 +149,49 @@ export function GiftCardBanner() {
   );
 }
 
-export function TrendingReelsSection({ onAddToCart }) {
+export function TrendingReelsSection() {
   const [activeIdx, setActiveIdx] = useState(2);
 
   return (
-    <section id="whats-trending" className="section-white">
+    <section id="whats-trending" className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading title-case">What&apos;s Trending</h2>
-          <p className="section-sub">Styles everyone&apos;s obsessed with right now</p>
-        </div>
-
-        <div className="carousel-wrap">
-          <button
-            type="button"
-            className="carousel-edge-arrow left desktop-arrow"
-            onClick={() => setActiveIdx((prev) => (prev - 1 + TRENDING_REELS.length) % TRENDING_REELS.length)}
-            aria-label="Previous reel"
-          >
-            ‹
-          </button>
-
-          <div className="reels-stage">
-            {TRENDING_REELS.map((reel, idx) => {
-              const isCenter = idx === activeIdx;
-              return (
-                <article
-                  key={reel.id}
-                  className={`reel-photo-card ${isCenter ? 'is-center' : ''}`}
-                  onClick={() => setActiveIdx(idx)}
-                >
-                  <img src={reel.image} alt={reel.productName} className="reel-bg-img" loading="lazy" />
-                  <div className="reel-gradient" />
-                  <span className="reel-play-badge" aria-hidden="true">▶</span>
-
-                  <div className="reel-bottom-overlay">
-                    <img src={reel.thumb} alt="" className="reel-mini-thumb" />
-                    <div className="reel-meta">
-                      <p className="reel-title">{reel.productName}</p>
-                      <div className="reel-prices">
-                        <span className="reel-mrp">Rs. {reel.mrp}.00</span>
-                        <span className="reel-sale">Rs. {reel.price}.00</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="reel-quick-add"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onAddToCart({
-                          id: reel.id,
-                          name: reel.productName,
-                          price: reel.price,
-                          mrp: reel.mrp,
-                          image: reel.thumb,
-                        });
-                      }}
-                      aria-label={`Add ${reel.productName} to bag`}
-                    >
-                      +
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">What&apos;s Trending</h2>
+            <p className="section-sub">Styles everyone&apos;s obsessed with right now</p>
           </div>
-
-          <button
-            type="button"
-            className="carousel-edge-arrow right desktop-arrow"
-            onClick={() => setActiveIdx((prev) => (prev + 1) % TRENDING_REELS.length)}
-            aria-label="Next reel"
-          >
-            ›
-          </button>
         </div>
 
-        <div className="pagination-dots">
-          {TRENDING_REELS.map((r, idx) => (
-            <button
-              key={r.id}
-              type="button"
-              className={`page-dot ${idx === activeIdx ? 'is-black' : ''}`}
-              onClick={() => setActiveIdx(idx)}
-              aria-label={`View reel ${idx + 1}`}
-            />
-          ))}
+        <div className="reels-stage">
+          {TRENDING_REELS.map((reel, idx) => {
+            const product = getProductById(reel.productId);
+            const isCenter = idx === activeIdx;
+            return (
+              <Link
+                key={reel.id}
+                href={`/product/${product.id}`}
+                className={`reel-photo-card ${isCenter ? 'is-center' : ''}`}
+                onMouseEnter={() => setActiveIdx(idx)}
+              >
+                <img src={reel.image} alt={product.name} className="reel-bg-img" loading="lazy" />
+                <div className="reel-gradient" />
+                <span className="reel-play-badge" aria-hidden="true">
+                  ▶
+                </span>
+
+                <div className="reel-bottom-overlay">
+                  <img src={product.image} alt="" className="reel-mini-thumb" />
+                  <div className="reel-meta">
+                    <p className="reel-title">{product.name}</p>
+                    <div className="reel-prices">
+                      <span className="reel-sale">₹{product.price}</span>
+                      <span className="reel-mrp">₹{product.mrp}</span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -260,11 +200,13 @@ export function TrendingReelsSection({ onAddToCart }) {
 
 export function PriceDropSection() {
   return (
-    <section id="price-drop" className="section-white">
+    <section id="price-drop" className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading">PRICE DROP CORNER</h2>
-          <p className="section-sub">Best deals, handpicked for you</p>
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">Price Drop Corner</h2>
+            <p className="section-sub">Best deals, handpicked for you</p>
+          </div>
         </div>
 
         <div className="price-drop-row">
@@ -282,13 +224,15 @@ export function PriceDropSection() {
 
 export function BrandStorySection() {
   return (
-    <section id="brand-story" className="section-white">
+    <section id="brand-story" className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading">ACCESSORIES THAT ACTUALLY FEEL LIKE YOU</h2>
-          <p className="section-sub">
-            Style-forward pieces designed to elevate everyday outfits effortlessly
-          </p>
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">Accessories That Actually Feel Like You</h2>
+            <p className="section-sub">
+              Style-forward pieces designed to elevate everyday outfits effortlessly
+            </p>
+          </div>
         </div>
 
         <div className="pillars-row">
@@ -308,61 +252,37 @@ export function BrandStorySection() {
 }
 
 export function CustomerLoveSection() {
-  const railRef = useRef(null);
-
   return (
-    <section id="reviews" className="section-white">
+    <section id="reviews" className="section-block">
       <div className="container">
-        <div className="section-center-head">
-          <h2 className="berry-heading">4.9 ★ EVORA CUSTOMER LOVE</h2>
-          <p className="section-sub">
-            Trusted by modern women across India for premium accessories.
-          </p>
+        <div className="section-row-head">
+          <div>
+            <h2 className="section-heading">4.9 ★ Evora Customer Love</h2>
+            <p className="section-sub">Trusted by modern women across India for premium accessories.</p>
+          </div>
         </div>
 
-        <div className="carousel-wrap">
-          <button
-            type="button"
-            className="carousel-edge-arrow left desktop-arrow"
-            onClick={() => railRef.current?.scrollBy({ left: -320, behavior: 'smooth' })}
-            aria-label="Previous reviews"
-          >
-            ‹
-          </button>
-
-          <div ref={railRef} className="reviews-carousel">
-            {CUSTOMER_REVIEWS.map((rev) => (
-              <article key={rev.name} className="review-photo-card">
-                <div className="review-header">
-                  <div className="review-initial">{rev.name.charAt(0)}</div>
-                  <div>
-                    <p className="review-author">{rev.name}</p>
-                    <div className="gold-stars" aria-label={`${rev.rating} out of 5 stars`}>
-                      {'★'.repeat(rev.rating)}
-                    </div>
+        <div className="reviews-carousel">
+          {CUSTOMER_REVIEWS.map((rev) => (
+            <article key={rev.name} className="review-photo-card">
+              <div className="review-header">
+                <div className="review-initial">{rev.name.charAt(0)}</div>
+                <div>
+                  <p className="review-author">{rev.name}</p>
+                  <div className="gold-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                    {'★'.repeat(rev.rating)}
                   </div>
                 </div>
+              </div>
 
-                <div className="review-img-wrap">
-                  <img src={rev.photo} alt={rev.item} loading="lazy" />
-                </div>
+              <div className="review-img-wrap">
+                <img src={rev.photo} alt={rev.item} loading="lazy" />
+              </div>
 
-                <p className="review-text">{rev.quote}</p>
-                <a href="#reviews" className="verified-link">
-                  Verified Review »
-                </a>
-              </article>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="carousel-edge-arrow right desktop-arrow"
-            onClick={() => railRef.current?.scrollBy({ left: 320, behavior: 'smooth' })}
-            aria-label="Next reviews"
-          >
-            ›
-          </button>
+              <p className="review-text">{rev.quote}</p>
+              <span className="verified-link">Verified Review »</span>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -370,178 +290,69 @@ export function CustomerLoveSection() {
 }
 
 export function CollectionsAndPressSection() {
-  const colRef = useRef(null);
-  const [pressIdx, setPressIdx] = useState(0);
-
   return (
     <>
-      <section id="collections" className="section-white">
+      <section id="collections" className="section-block">
         <div className="container">
-          <div className="section-center-head">
-            <h2 className="berry-heading">COLLECTIONS</h2>
+          <div className="section-row-head">
+            <h2 className="section-heading">Collections</h2>
           </div>
 
-          <div className="carousel-wrap">
-            <button
-              type="button"
-              className="carousel-edge-arrow left desktop-arrow"
-              onClick={() => colRef.current?.scrollBy({ left: -460, behavior: 'smooth' })}
-              aria-label="Previous collections"
-            >
-              ‹
-            </button>
-
-            <div ref={colRef} className="collections-carousel">
-              {COLLECTIONS_CAROUSEL.map((col) => (
-                <a key={col.name} href="#bestsellers" className="collection-banner-card">
-                  <img src={col.image} alt={col.name} loading="lazy" />
-                  <div className="collection-banner-scrim" />
-                  <div className="collection-banner-content">
-                    <h3>{col.name}</h3>
-                    <p>{col.tagline}</p>
-                    <span
-                      className="collection-pill-btn"
-                      style={{ backgroundColor: col.pillTone, color: col.pillText }}
-                    >
-                      SHOP NOW
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="carousel-edge-arrow right desktop-arrow"
-              onClick={() => colRef.current?.scrollBy({ left: 460, behavior: 'smooth' })}
-              aria-label="Next collections"
-            >
-              ›
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="press-grey-band" aria-label="Featured media coverage">
-        <div className="container">
-          <div className="section-center-head">
-            <span className="press-eyebrow">FEATURED IN — MEDIA COVERAGE</span>
-            <h2 className="berry-heading">THEY&apos;VE TALKED ABOUT US</h2>
-          </div>
-
-          <div className="press-carousel-wrap">
-            <button
-              type="button"
-              className="press-arrow desktop-arrow"
-              onClick={() => setPressIdx((p) => (p - 1 + MEDIA_COVERAGE.length) % MEDIA_COVERAGE.length)}
-              aria-label="Previous media item"
-            >
-              ‹
-            </button>
-
-            <div className="press-grid">
-              {MEDIA_COVERAGE.slice(0, 4).map((item) => (
-                <div key={item.outlet} className="press-col">
-                  <div className="press-logo-card">
-                    <span>{item.outlet}</span>
-                  </div>
-                  <p className="press-caption">{item.headline}</p>
+          <div className="collections-carousel">
+            {COLLECTIONS_CAROUSEL.map((col) => (
+              <a key={col.name} href="#bestsellers" className="collection-banner-card">
+                <img src={col.image} alt={col.name} loading="lazy" />
+                <div className="collection-banner-scrim" />
+                <div className="collection-banner-content">
+                  <h3>{col.name}</h3>
+                  <p>{col.tagline}</p>
+                  <span className="hero-white-pill">Shop Now</span>
                 </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="press-arrow desktop-arrow"
-              onClick={() => setPressIdx((p) => (p + 1) % MEDIA_COVERAGE.length)}
-              aria-label="Next media item"
-            >
-              ›
-            </button>
-          </div>
-
-          <div className="pagination-dots">
-            {MEDIA_COVERAGE.map((m, idx) => (
-              <button
-                key={m.outlet}
-                type="button"
-                className={`page-dot pink ${idx === pressIdx ? 'is-berry' : ''}`}
-                onClick={() => setPressIdx(idx)}
-                aria-label={`Press slide ${idx + 1}`}
-              />
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-white">
+      <section className="press-soft-band" aria-label="Featured media coverage">
+        <div className="container">
+          <div className="section-center-head">
+            <span className="press-eyebrow">FEATURED IN — MEDIA COVERAGE</span>
+            <h2 className="section-heading">They&apos;ve Talked About Us</h2>
+          </div>
+
+          <div className="press-grid">
+            {MEDIA_COVERAGE.map((item) => (
+              <div key={item.outlet} className="press-col">
+                <div className="press-logo-card">
+                  <span>{item.outlet}</span>
+                </div>
+                <p className="press-caption">{item.headline}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block">
         <div className="container dpiit-wrap">
-          <span className="dpiit-eyebrow">GOVERNMENT RECOGNITION</span>
-          <h2 className="dpiit-heading">Recognised by DPIIT</h2>
+          <span className="press-eyebrow">GOVERNMENT RECOGNITION</span>
+          <h2 className="section-heading">Recognised by DPIIT</h2>
 
           <div className="dpiit-cert-card">
-            <span className="cert-accent top-left" aria-hidden="true" />
-            <span className="cert-accent bottom-right" aria-hidden="true" />
-            <div className="cert-inner">
-              <strong className="cert-title">DPIIT #startupindia</strong>
-              <span className="cert-divider" aria-hidden="true">|</span>
-              <span className="cert-no">CERTIFICATE NO: DIPP215861</span>
-            </div>
+            <strong className="cert-title">DPIIT #startupindia</strong>
+            <span className="cert-divider" aria-hidden="true">
+              |
+            </span>
+            <span className="cert-no">CERTIFICATE NO: DIPP215861</span>
           </div>
 
           <p className="dpiit-desc">
-            Recognised as a DPIIT startup under the Government of India initiative. This recognition
-            reflects structured growth, commitment to quality, and our vision of building a trusted
-            Indian accessories brand.
+            Recognised as a DPIIT startup under the Government of India initiative — reflecting
+            structured growth, commitment to quality, and a trusted Indian accessories brand.
           </p>
         </div>
       </section>
     </>
-  );
-}
-
-export function LookModal({ look, onClose, onAddToCart }) {
-  if (!look) return null;
-
-  return (
-    <div className="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Shop the look">
-      <div className="search-sheet">
-        <div className="sheet-header">
-          <strong>Shop the Look — {look.title}</strong>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close modal">
-            ✕
-          </button>
-        </div>
-        <p className="section-sub" style={{ marginBottom: '12px', textAlign: 'left' }}>
-          {look.subtitle}
-        </p>
-        <div>
-          {look.products.map((p, idx) => (
-            <div key={p.name} className="cart-item">
-              <img src={p.image} alt={p.name} className="cart-thumb" />
-              <div className="cart-item-info">
-                <p className="cart-item-name">{p.name}</p>
-                <p className="cart-item-price">Rs. {p.price.toLocaleString('en-IN')}.00</p>
-              </div>
-              <button
-                type="button"
-                className="btn-berry-sm"
-                onClick={() =>
-                  onAddToCart({
-                    id: `${look.id}-${idx}`,
-                    name: p.name,
-                    price: p.price,
-                    mrp: Math.round(p.price * 1.8),
-                    image: p.image,
-                  })
-                }
-              >
-                ADD
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import { StoreProvider } from '@/context/StoreContext';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -9,21 +10,23 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: 'evora_website — Online Fashion Accessories for Women | Stay Stylish! Stay You!',
+  title: 'evora_website — Modern Fashion Accessories & Jewellery',
   description:
-    'Shop trendy jewellery, demi-fine pieces, crochet & sling bags, belts, jackets, and curated style bundles online in India.',
+    'Shop anti-tarnish demi-fine jewellery, handbags, sling bags, and curated accessories online in India.',
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FAF8F5',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body>{children}</body>
+      <body>
+        <StoreProvider>{children}</StoreProvider>
+      </body>
     </html>
   );
 }
