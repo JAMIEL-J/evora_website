@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import {
   CATEGORY_CIRCLES,
@@ -23,9 +22,9 @@ export function CategoryCirclesSection() {
       <div className="container">
         <div className="section-row-head compact">
           <h2 className="section-heading">Category</h2>
-          <a href="#collections" className="see-all-link">
+          <Link href="/search" className="see-all-link">
             See all
-          </a>
+          </Link>
         </div>
         <div className="category-rail">
           {CATEGORY_CIRCLES.map((cat) => (
@@ -73,12 +72,12 @@ export function ShopByVibeSection() {
             <h2 className="section-heading">Shop by Vibe</h2>
             <p className="section-sub">Your Mood. Your Style. Your Evora.</p>
           </div>
-          <a href="#collections" className="see-all-link">
+          <Link href="/search" className="see-all-link">
             See all
-          </a>
+          </Link>
         </div>
 
-        <div className="vibe-carousel">
+        <div className="linear-four-grid">
           {SHOP_BY_VIBE.map((look) => {
             const lookProducts = look.productIds.map((pid) => getProductById(pid));
             return (
@@ -92,7 +91,7 @@ export function ShopByVibeSection() {
                   </div>
                 </Link>
 
-                <div className="vibe-thumbs-row">
+                <div className="vibe-thumbs-strip">
                   {lookProducts.map((prod) => (
                     <Link
                       key={prod.id}
@@ -131,9 +130,9 @@ export function GiftCardBanner() {
               <span>Special Moments</span>
               <span>Every Style</span>
             </div>
-            <a href="#style-bundles" className="btn-forest-pill">
+            <Link href="/search?q=Bundles" className="btn-forest-pill">
               Shop Gift Card
-            </a>
+            </Link>
           </div>
 
           <div className="gift-photo-frame">
@@ -150,8 +149,6 @@ export function GiftCardBanner() {
 }
 
 export function TrendingReelsSection() {
-  const [activeIdx, setActiveIdx] = useState(2);
-
   return (
     <section id="whats-trending" className="section-block">
       <div className="container">
@@ -160,18 +157,19 @@ export function TrendingReelsSection() {
             <h2 className="section-heading">What&apos;s Trending</h2>
             <p className="section-sub">Styles everyone&apos;s obsessed with right now</p>
           </div>
+          <Link href="/search" className="see-all-link">
+            See all
+          </Link>
         </div>
 
-        <div className="reels-stage">
-          {TRENDING_REELS.map((reel, idx) => {
+        <div className="reels-linear-grid">
+          {TRENDING_REELS.map((reel) => {
             const product = getProductById(reel.productId);
-            const isCenter = idx === activeIdx;
             return (
               <Link
                 key={reel.id}
                 href={`/product/${product.id}`}
-                className={`reel-photo-card ${isCenter ? 'is-center' : ''}`}
-                onMouseEnter={() => setActiveIdx(idx)}
+                className="reel-photo-card"
               >
                 <img src={reel.image} alt={product.name} className="reel-bg-img" loading="lazy" />
                 <div className="reel-gradient" />
@@ -211,10 +209,10 @@ export function PriceDropSection() {
 
         <div className="price-drop-row">
           {PRICE_DROP_TIERS.map((tier) => (
-            <a key={tier.price} href={tier.href} className="price-tier-card">
+            <Link key={tier.price} href="/search" className="price-tier-card">
               <span className="tier-under">{tier.label}</span>
               <strong className="tier-price">{tier.price}</strong>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
@@ -262,8 +260,8 @@ export function CustomerLoveSection() {
           </div>
         </div>
 
-        <div className="reviews-carousel">
-          {CUSTOMER_REVIEWS.map((rev) => (
+        <div className="linear-four-grid">
+          {CUSTOMER_REVIEWS.slice(0, 4).map((rev) => (
             <article key={rev.name} className="review-photo-card">
               <div className="review-header">
                 <div className="review-initial">{rev.name.charAt(0)}</div>
@@ -296,11 +294,18 @@ export function CollectionsAndPressSection() {
         <div className="container">
           <div className="section-row-head">
             <h2 className="section-heading">Collections</h2>
+            <Link href="/search" className="see-all-link">
+              See all
+            </Link>
           </div>
 
-          <div className="collections-carousel">
+          <div className="linear-four-grid">
             {COLLECTIONS_CAROUSEL.map((col) => (
-              <a key={col.name} href="#bestsellers" className="collection-banner-card">
+              <Link
+                key={col.name}
+                href={`/search?q=${encodeURIComponent(col.name.split(' ')[0])}`}
+                className="collection-banner-card"
+              >
                 <img src={col.image} alt={col.name} loading="lazy" />
                 <div className="collection-banner-scrim" />
                 <div className="collection-banner-content">
@@ -308,7 +313,7 @@ export function CollectionsAndPressSection() {
                   <p>{col.tagline}</p>
                   <span className="hero-white-pill">Shop Now</span>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

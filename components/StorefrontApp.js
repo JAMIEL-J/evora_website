@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Header, { SearchModal, MobileMenuDrawer, CartDrawer } from './Header';
+import Header, { MobileMenuDrawer, CartDrawer } from './Header';
 import HeroSection from './HeroSection';
 import ProductSection from './ProductSection';
 import {
@@ -26,15 +26,11 @@ import {
 } from '@/data/storefrontData';
 
 export default function StorefrontApp() {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="page-shell">
-      <Header
-        onOpenSearch={() => setSearchOpen(true)}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
+      <Header onOpenMenu={() => setMenuOpen(true)} />
 
       <main>
         <HeroSection />
@@ -46,7 +42,7 @@ export default function StorefrontApp() {
           subtitle="Trending styles everyone's loving right now"
           products={BESTSELLERS}
           ctaLabel="See all"
-          ctaHref="#collections"
+          ctaHref="/search"
         />
 
         <TrustBadgesSection />
@@ -57,7 +53,7 @@ export default function StorefrontApp() {
           subtitle="Elevated Everyday Luxe"
           products={DEMI_FINE_PRODUCTS}
           ctaLabel="See all"
-          ctaHref="#collections"
+          ctaHref="/search?q=Demi-Fine"
         />
 
         <ShopByVibeSection />
@@ -75,7 +71,7 @@ export default function StorefrontApp() {
           }}
           products={NEW_DROPS}
           ctaLabel="See all"
-          ctaHref="#collections"
+          ctaHref="/search?q=New%20Drops"
         />
 
         <ProductSection
@@ -84,7 +80,7 @@ export default function StorefrontApp() {
           subtitle="Carry your essentials in style"
           products={SLING_BAGS}
           ctaLabel="See all"
-          ctaHref="#collections"
+          ctaHref="/search?q=Bags"
         />
 
         <ProductSection
@@ -93,7 +89,7 @@ export default function StorefrontApp() {
           subtitle="More style, better savings"
           products={STYLE_BUNDLES}
           ctaLabel="See all"
-          ctaHref="#price-drop"
+          ctaHref="/search?q=Bundles"
         />
 
         <PriceDropSection />
@@ -103,8 +99,6 @@ export default function StorefrontApp() {
       </main>
 
       <Footer onOpenMenu={() => setMenuOpen(true)} />
-
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       <MobileMenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
       <CartDrawer />
     </div>
